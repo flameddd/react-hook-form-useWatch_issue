@@ -19,5 +19,8 @@ Demo code:
 ## Screenshot v7.55.0
 ![alt text](v7.55.0.png)
 
+## v7.62.0
+![alt text](v7.62.0.png)
+
 ### v7.54.2
 ![alt text](v7.54.2.png)
