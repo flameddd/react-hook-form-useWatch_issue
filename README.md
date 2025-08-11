@@ -1,12 +1,23 @@
-# React + Vite
+# react-hook-form v55 useWatch issue re-produce demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Issue
+Since React Hook Form `v7.55.0 (~ v7.62.0)`, `useWatch` behavior has changed:   
+when watching an **Object**, calling `handleSubmit` now triggers `useWatch` —something that didn’t happen in `v7.54.2`.
 
-Currently, two official plugins are available:
+Demo code:
+- [src/App.jsx](<./src/App.jsx>)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## how to re-produce issue
+1. clone repo
+2. run `npm i` install dep
+3. run `npm run build && npm run preview`
+4. visit: `http://localhost:4173/`
+    1. open devtool
+    2. click `Submit` button and check console.log
+5. In `src/App.jsx`, toggle the comment on the version-specific import to switch react-hook-form versions for testing.
 
-## Expanding the ESLint configuration
+## Screenshot v7.55.0
+![alt text](v7.55.0.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### v7.54.2
+![alt text](v7.54.2.png)
